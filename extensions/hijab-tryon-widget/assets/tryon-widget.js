@@ -81,9 +81,16 @@
 
     // Place the button directly after the theme's Buy buttons when possible,
     // otherwise fall back to the app block's own location.
-    var buyButtons =
-      document.querySelector('.product-form__buttons') ||
-      document.querySelector('form[action*="/cart/add"]');
+    // Some themes (e.g. Ritual) have a hidden cart form first (installments, inside the price block), and
+    // recommendation cards have their own quick-add forms: only accept a form with a visible Buy button.
+    var buyButtons = Array.prototype.find.call(
+      document.querySelectorAll('.product-form__buttons, form[action*="/cart/add"]'),
+      function (el) {
+        if (el.closest('[class*="quick-add"]')) return false;
+        var visible = el.matches('form') ? el.querySelector('[type="submit"], button[name="add"]') : el;
+        return !!visible && visible.getClientRects().length > 0;
+      }
+    );
     if (buyButtons && buyButtons.parentNode) {
       buyButtons.parentNode.insertBefore(btn, buyButtons.nextSibling);
     } else {
