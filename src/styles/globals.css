@@ -125,18 +125,19 @@
   }
 }
 
-/* --- Luxury theme (ivory / chocolate / gold), used by the landing page and the try-on studio.
-   New named colours only: the shadcn tokens above are untouched so the rest of the app is unchanged. --- */
+/* --- Luxury theme, hijab variant: cool cream, taupe, dusty rose and a discreet gold. Used by the landing page and
+   the try-on studio. New named colours only: the shadcn tokens above are untouched so the rest of the app is unchanged.
+   (Token names kept from the first version: chocolate = deep taupe text/buttons, caramel = dusty rose accent.) --- */
 @theme {
-  --color-ivory: oklch(0.985 0.006 83);
-  --color-cream: oklch(0.955 0.016 82);
-  --color-beige: oklch(0.91 0.022 80);
-  --color-sand: oklch(0.84 0.034 76);
-  --color-caramel: oklch(0.72 0.062 66);
-  --color-chocolate: oklch(0.34 0.045 48);
-  --color-chocolate-dark: oklch(0.26 0.038 46);
-  --color-gold: oklch(0.74 0.075 80);
-  --color-gold-muted: oklch(0.8 0.05 82);
+  --color-ivory: oklch(0.982 0.005 95);
+  --color-cream: oklch(0.955 0.011 85);
+  --color-beige: oklch(0.915 0.015 70);
+  --color-sand: oklch(0.85 0.022 40);
+  --color-caramel: oklch(0.66 0.07 15);
+  --color-chocolate: oklch(0.36 0.018 35);
+  --color-chocolate-dark: oklch(0.27 0.016 35);
+  --color-gold: oklch(0.76 0.06 85);
+  --color-gold-muted: oklch(0.83 0.04 85);
 }
 @theme inline {
   /* resolved where used: the font variable lives on the page wrapper, not on :root */
