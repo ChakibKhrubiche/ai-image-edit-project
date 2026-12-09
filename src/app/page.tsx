@@ -16,10 +16,10 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { fraunces } from "~/lib/fonts";
-import { CLOTHING_SAMPLE_RESULTS, CLOTHING_COLLECTION, HERO_IMAGE } from "~/lib/clothing-collection";
+import { CLOTHING_SAMPLE_RESULTS, CLOTHING_COLLECTION, HERO_IMAGE, HIJAB_SAMPLE_RESULTS_BLURRED } from "~/lib/clothing-collection";
 
 const LOGO = "https://ik.imagekit.io/u4odjerit/HijabAISaas/1769806122.png?updatedAt=1769860375771";
-const HIJAB_SAMPLE = "https://ik.imagekit.io/u4odjerit/HijabAISaas/TryOnSample_20.png";
+const HIJAB_SAMPLE = HIJAB_SAMPLE_RESULTS_BLURRED[0]!;
 const HIJAB_ITEM = "https://ik.imagekit.io/u4odjerit/HijabAISaas/20.png";
 
 const pill =

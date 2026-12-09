@@ -14,7 +14,10 @@ export const CLOTHING_ITEMS = [
 ] as const;
 
 export const CLOTHING_COLLECTION = CLOTHING_ITEMS.map((i) => `${BASE}/${i.id}.jpg`);
-export const CLOTHING_SAMPLE_RESULTS = CLOTHING_ITEMS.map((i) => `${BASE}/sample-${i.id}.jpg`);
+export const CLOTHING_SAMPLE_RESULTS = CLOTHING_ITEMS.map((i) => `${BASE}/b-sample-${i.id}.jpg`);
 export const CLOTHING_LABELS = CLOTHING_ITEMS.map((i) => i.label);
 
-export const HERO_IMAGE = `${BASE}/hero.jpg`;
+export const HERO_IMAGE = `${BASE}/hero-cool.jpg`;
+
+// Sample results of the hijab collection (same order as HIJAB_COLLECTION in the studio), faces blurred.
+export const HIJAB_SAMPLE_RESULTS_BLURRED = [20, 2, 9, 14, 32, 26].map((n) => `${BASE}/b-hijab-sample-${n}.jpg`);

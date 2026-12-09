@@ -15,7 +15,7 @@ import { Card, CardContent } from "~/components/ui/card";
 // Anthropic Content Moderation
 import { moderateImage } from "~/lib/content-moderation";
 import { fraunces } from "~/lib/fonts";
-import { CLOTHING_COLLECTION, CLOTHING_SAMPLE_RESULTS, CLOTHING_LABELS } from "~/lib/clothing-collection";
+import { CLOTHING_COLLECTION, CLOTHING_SAMPLE_RESULTS, CLOTHING_LABELS, HIJAB_SAMPLE_RESULTS_BLURRED } from "~/lib/clothing-collection";
 import { getUserCredits } from "~/actions/users";
 
 // Icons
@@ -69,14 +69,8 @@ const HIJAB_COLLECTION = [
   "https://ik.imagekit.io/u4odjerit/HijabAISaas/26.png",
 ];
 
-const HIJAB_COLLECTION_SAMPLE_RESULTS = [
-  "https://ik.imagekit.io/u4odjerit/HijabAISaas/TryOnSample_20.png",
-  "https://ik.imagekit.io/u4odjerit/HijabAISaas/TryOnSample_2.png",
-  "https://ik.imagekit.io/u4odjerit/HijabAISaas/TryOnSample_9.png",
-  "https://ik.imagekit.io/u4odjerit/HijabAISaas/TryOnSample_14.png",
-  "https://ik.imagekit.io/u4odjerit/HijabAISaas/TryOnSample_32.png",
-  "https://ik.imagekit.io/u4odjerit/HijabAISaas/TryOnSample_26.png",
-];
+// Example results shown as a preview next to the hijab collection (faces blurred)
+const HIJAB_COLLECTION_SAMPLE_RESULTS = HIJAB_SAMPLE_RESULTS_BLURRED;
 
 // Photo Models Collection
 const PHOTO_MODELS = [
