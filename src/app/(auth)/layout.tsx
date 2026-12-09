@@ -2,13 +2,14 @@ import type { ReactNode } from "react";
 import { Providers } from "~/components/providers";
 import { Sparkles, Eye, Lock, CheckCircle2, Zap } from "lucide-react";
 import Link from "next/link";
+import { fraunces } from "~/lib/fonts";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <Providers>
-      <div className="flex min-h-screen">
+      <div className={`${fraunces.variable} flex min-h-screen`}>
         {/* Left Side - Branding */}
-        <div className="relative hidden overflow-hidden bg-gradient-to-br from-white via-purple-50/40 to-blue-50 lg:flex lg:w-1/3">
+        <div className="relative hidden overflow-hidden from-white lg:flex lg:w-1/3 bg-cream/60">
           <div className="bg-grid-white/[0.05] absolute inset-0 bg-[size:30px_30px]" />
           <div className="relative z-10 flex flex-col justify-center px-12 xl:px-16">
             {/* Logo */}
@@ -24,13 +25,13 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
 
             {/* Hero Content */}
             <div className="max-w-md">
-              <h1 className="mb-6 text-4xl leading-tight font-bold text-gray-900 xl:text-5xl">
+              <h1 className="mb-6 text-4xl leading-tight font-bold text-chocolate xl:text-5xl">
                 Virtual Hijab Try On{" "}
-                <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-rose-500 bg-clip-text text-transparent">
+                <span className=" text-chocolate font-heading">
                   Try Different Hijab Styles
                 </span>
               </h1>
-              <p className="mb-8 text-lg leading-relaxed text-gray-700">
+              <p className="mb-8 text-lg leading-relaxed text-chocolate/80">
                 Experience a realistic virtual hijab try on powered by AI. 
                 See how different hijab styles look on your face and outfits.
               </p>
@@ -42,18 +43,18 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
                     icon: Eye,
                     text: "Virtual Try-On Technology",
                     color:
-                      "bg-purple-100 border-purple-300/40 text-purple-600",
+                      "bg-cream border-sand/70 text-caramel",
                   },
                   {
                     icon: Lock,
                     text: "100% Secure & Private",
-                    color: "bg-emerald-100 border-emerald-300/40 text-emerald-600",
+                    color: "bg-cream border-sand/70 text-caramel",
                   },
                   {
                     icon: CheckCircle2,
                     text: "Shop with Peace of Mind",
                     color:
-                      "bg-pink-100 border-pink-300/40 text-pink-600",
+                      "bg-cream border-sand/70 text-caramel",
                   },
                 ].map((feature, index) => (
                   <div key={index} className="flex items-center gap-3">
@@ -62,7 +63,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
                     >
                       <feature.icon className="h-5 w-5" />
                     </div>
-                    <span className="font-medium text-gray-800">
+                    <span className="font-medium text-chocolate">
                       {feature.text}
                     </span>
                   </div>
@@ -74,24 +75,24 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
             //Bottom Stats 
             <div className="mt-16 grid grid-cols-3 gap-8">
               <div className="text-center">
-                <div className="text-2xl font-bold text-purple-600">15K+</div>
-                <div className="text-sm text-gray-600">Virtual Try-Ons</div>
+                <div className="text-2xl font-bold text-caramel">15K+</div>
+                <div className="text-sm text-chocolate/80">Virtual Try-Ons</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-purple-600">5K+</div>
-                <div className="text-sm text-gray-600">Happy Women</div>
+                <div className="text-2xl font-bold text-caramel">5K+</div>
+                <div className="text-sm text-chocolate/80">Happy Women</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-pink-600">4.9★</div>
-                <div className="text-sm text-gray-600">User Rating</div>
+                <div className="text-2xl font-bold text-caramel">4.9★</div>
+                <div className="text-sm text-chocolate/80">User Rating</div>
               </div>
             </div>
 */}
             {/* Trust Badge */}
-            <div className="mt-12 rounded-lg border border-purple-200/60 bg-white/60 backdrop-blur p-4">
+            <div className="mt-12 rounded-lg border border-sand/70 bg-white/60 backdrop-blur p-4">
               <div className="flex items-center gap-3">
-                <Lock className="h-5 w-5 text-emerald-600 flex-shrink-0" />
-                <p className="text-sm text-gray-700">
+                <Lock className="h-5 w-5 text-caramel flex-shrink-0" />
+                <p className="text-sm text-chocolate/80">
                   <span className="font-semibold">Your privacy is protected.</span> Photos are processed securely and never stored.
                 </p>
               </div>
@@ -99,21 +100,21 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           </div>
 
           {/* Decorative Elements */}
-          <div className="absolute top-20 right-20 h-32 w-32 rounded-full bg-purple-200/30 blur-3xl" />
-          <div className="absolute right-32 bottom-20 h-24 w-24 rounded-full bg-pink-200/25 blur-2xl" />
-          <div className="absolute top-1/2 right-10 h-16 w-16 rounded-full bg-blue-200/20 blur-xl" />
+          <div className="absolute top-20 right-20 h-32 w-32 rounded-full bg-cream/30 blur-3xl" />
+          <div className="absolute right-32 bottom-20 h-24 w-24 rounded-full bg-cream/25 blur-2xl" />
+          <div className="absolute top-1/2 right-10 h-16 w-16 rounded-full bg-cream/20 blur-xl" />
         </div>
 
         {/* Right Side - Auth Form */}
-        <div className="flex flex-1 flex-col justify-center bg-gradient-to-br from-white via-blue-50/20 to-purple-50/20 px-6 py-12 lg:px-8">
+        <div className="flex flex-1 flex-col justify-center from-white px-6 py-12 lg:px-8 bg-cream/60">
           <div className="sm:mx-auto sm:w-full sm:max-w-md">
             {/* Mobile Logo */}
             <div className="mb-8 text-center lg:hidden">
               <Link href="/" className="inline-flex items-center gap-2">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-purple-500 to-pink-600 shadow-md">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg shadow-md bg-cream/60">
                   <Sparkles className="h-6 w-6 text-white" />
                 </div>
-                <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-rose-500 bg-clip-text text-xl font-bold text-transparent">
+                <span className="text-xl font-bold text-chocolate font-heading">
                   Hijab TryOn
                 </span>
               </Link>
@@ -123,11 +124,11 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
             <div>{children}</div>
 
             {/* Footer Link */}
-            <p className="mt-6 text-center text-sm text-gray-700">
+            <p className="mt-6 text-center text-sm text-chocolate/80">
               Back to{" "}
               <Link
                 href="/"
-                className="font-medium text-purple-600 transition-colors hover:text-purple-700"
+                className="font-medium text-caramel transition-colors hover:text-chocolate"
               >
                 homepage
               </Link>

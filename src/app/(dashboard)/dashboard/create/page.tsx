@@ -947,7 +947,7 @@ export default function CreatePage() {
                     <h3 className="font-bold text-chocolate mb-2">Creating Your Try-On</h3>
                     <p className="text-sm text-chocolate/70 mb-4">Adapting {isClothing ? "the garment" : "the hijab"} to you...</p>
 
-                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2 overflow-hidden">
+                    <div className="w-full bg-cream rounded-full h-2 mb-2 overflow-hidden">
                       <div
                         className="bg-gold h-2 rounded-full transition-all duration-500"
                         style={{ width: `${Math.min(progress, 100)}%` }}
@@ -978,8 +978,8 @@ export default function CreatePage() {
                               />
                             </div>
                           ) : (
-                            <div className="rounded-lg border-2 border-dashed border-gray-300 aspect-square flex items-center justify-center">
-                              <ImageIcon className="h-6 w-6 text-gray-400" />
+                            <div className="rounded-lg border-2 border-dashed border-sand aspect-square flex items-center justify-center">
+                              <ImageIcon className="h-6 w-6 text-chocolate/60" />
                             </div>
                           )}
                         </div>
@@ -995,8 +995,8 @@ export default function CreatePage() {
                               />
                             </div>
                           ) : (
-                            <div className="rounded-lg border-2 border-dashed border-gray-300 aspect-square flex items-center justify-center">
-                              <Wand2 className="h-6 w-6 text-gray-400" />
+                            <div className="rounded-lg border-2 border-dashed border-sand aspect-square flex items-center justify-center">
+                              <Wand2 className="h-6 w-6 text-chocolate/60" />
                             </div>
                           )}
                         </div>
@@ -1169,12 +1169,12 @@ export default function CreatePage() {
                   <Shield className="h-4 w-4 text-caramel" />
                   <span>100% Private</span>
                 </div>
-                <div className="h-4 w-px bg-gray-300" />
+                <div className="h-4 w-px bg-sand" />
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-caramel" />
                   <span>AI-Powered</span>
                 </div>
-                <div className="h-4 w-px bg-gray-300" />
+                <div className="h-4 w-px bg-sand" />
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-caramel" />
                   <span>Realistic Results</span>
@@ -1197,7 +1197,7 @@ export default function CreatePage() {
                   variant="ghost"
                   size="sm"
                   onClick={() => setSelectedModal(null)}
-                  className="text-chocolate/70 hover:text-chocolate hover:bg-gray-100"
+                  className="text-chocolate/70 hover:text-chocolate hover:bg-cream"
                 >
                   <X className="h-5 w-5" />
                 </Button>
@@ -1205,7 +1205,7 @@ export default function CreatePage() {
 
               {/* Image Display */}
               <div className="p-6">
-                <div className="rounded-xl overflow-hidden flex items-center justify-center bg-gray-50">
+                <div className="rounded-xl overflow-hidden flex items-center justify-center bg-cream">
                   <img
                     src={selectedModal}
                     alt="Full size preview"

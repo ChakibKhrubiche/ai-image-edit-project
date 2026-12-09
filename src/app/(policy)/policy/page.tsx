@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useState, useEffect, useRef } from 'react';
 import { Card, CardContent } from '~/components/ui/card';
 import Link from 'next/link';
+import { fraunces } from '~/lib/fonts';
 import {
   Shield,
   Mail,
@@ -76,11 +77,11 @@ const TOC_ITEMS: TocItem[] = [
 function SectionTitle({ number, title, icon }: { number: string; title: string; icon: React.ReactNode }) {
   return (
     <div className="flex items-center gap-3 mb-6">
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-r from-purple-500 to-pink-500 text-white shadow-lg shadow-purple-300/50 shrink-0">
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-r   text-white shadow-lg shadow-chocolate/10 shrink-0">
         <span className="text-xs font-bold">{number}</span>
       </div>
-      <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-        <span className="text-purple-500">{icon}</span>
+      <h2 className="text-xl font-bold text-chocolate flex items-center gap-2">
+        <span className="text-caramel">{icon}</span>
         {title}
       </h2>
     </div>
@@ -90,7 +91,7 @@ function SectionTitle({ number, title, icon }: { number: string; title: string; 
 /** Matches homepage Card style */
 function PolicyCard({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <Card className={`border-purple-200/60 bg-white/80 backdrop-blur hover:border-purple-400/60 hover:shadow-lg hover:shadow-purple-200/50 transition-all ${className}`}>
+    <Card className={`border-sand/70 bg-white/80 backdrop-blur hover:border-sand/70 hover:shadow-lg hover:shadow-chocolate/10 transition-all ${className}`}>
       <CardContent className="p-6 sm:p-8">
         {children}
       </CardContent>
@@ -104,13 +105,13 @@ function InfoCallout({ type = 'info', children }: { type?: 'info' | 'warning'; c
   return (
     <div className={`flex gap-3 rounded-lg p-4 my-4 border ${
       isWarning
-        ? 'bg-amber-50 border-amber-200/60 text-amber-800'
-        : 'bg-purple-50/60 border-purple-200/60 text-purple-800'
+        ? 'bg-cream border-sand/70 text-gold'
+        : 'bg-cream/60 border-sand/70 text-chocolate'
     }`}>
       <div className="shrink-0 mt-0.5">
         {isWarning
-          ? <AlertTriangle className="h-5 w-5 text-amber-500" />
-          : <Info className="h-5 w-5 text-purple-500" />
+          ? <AlertTriangle className="h-5 w-5 text-gold" />
+          : <Info className="h-5 w-5 text-caramel" />
         }
       </div>
       <p className="text-sm leading-relaxed">{children}</p>
@@ -121,10 +122,10 @@ function InfoCallout({ type = 'info', children }: { type?: 'info' | 'warning'; c
 /** Table — matches homepage FAQ card style */
 function PolicyTable({ headers, rows }: TableData) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-purple-200/60 my-4">
+    <div className="overflow-x-auto rounded-lg border border-sand/70 my-4">
       <table className="w-full text-sm">
         <thead>
-          <tr className="bg-linear-to-r from-purple-600 to-pink-600 text-white">
+          <tr className="bg-linear-to-r   text-white">
             {headers.map((h) => (
               <th key={h} className="px-4 py-3 text-left font-semibold text-xs uppercase tracking-wide">
                 {h}
@@ -136,12 +137,12 @@ function PolicyTable({ headers, rows }: TableData) {
           {rows.map((row, i) => (
             <tr
               key={i}
-              className={`${i % 2 === 0 ? 'bg-white' : 'bg-purple-50/40'} hover:bg-purple-50/80 transition-colors`}
+              className={`${i % 2 === 0 ? 'bg-white' : 'bg-cream/40'} hover:bg-cream/80 transition-colors`}
             >
               {row.map((cell, j) => (
                 <td
                   key={j}
-                  className={`px-4 py-3 border-b border-purple-100/60 text-gray-700 ${j === 0 ? 'font-medium text-gray-900' : ''}`}
+                  className={`px-4 py-3 border-b border-sand/70 text-chocolate/80 ${j === 0 ? 'font-medium text-chocolate' : ''}`}
                 >
                   {cell}
                 </td>
@@ -160,8 +161,8 @@ function PolicyList({ items }: { items: (string | React.ReactNode)[] }) {
     <ul className="space-y-3 my-4">
       {items.map((item, i) => (
         <li key={i} className="flex items-start gap-3">
-          <CheckCircle2 className="h-5 w-5 text-purple-500 shrink-0 mt-0.5" />
-          <span className="text-sm text-gray-700 leading-relaxed">{item}</span>
+          <CheckCircle2 className="h-5 w-5 text-caramel shrink-0 mt-0.5" />
+          <span className="text-sm text-chocolate/80 leading-relaxed">{item}</span>
         </li>
       ))}
     </ul>
@@ -224,10 +225,10 @@ export default function PrivacyPolicyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-white via-blue-50/30 to-purple-50">
+    <div className={`${fraunces.variable} min-h-screen bg-ivory text-chocolate`}>
 
       {/* ══════ NAV — identical to homepage ══════ */}
-      <nav className="sticky top-0 z-50 border-b border-purple-200/40 bg-white/95 backdrop-blur supports-backdrop-filter:bg-white/90 shadow-sm">
+      <nav className="sticky top-0 z-50 border-b border-sand/70 bg-white/95 backdrop-blur supports-backdrop-filter:bg-white/90 shadow-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
 
@@ -237,20 +238,20 @@ export default function PrivacyPolicyPage() {
                   alt="Logo"
                   className="h-8 w-8 object-contain"
                 />	
-              <span className="bg-linear-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-lg font-bold text-transparent">
+              <span className="bg-linear-to-r    bg-clip-text text-lg font-bold text-transparent">
                 Hijab TryOn
               </span>
             </div>
 
             <div className="hidden md:flex items-center gap-6">
-              <Link href="/#features"    className="text-gray-700 font-medium transition-colors hover:text-purple-600 text-sm">Features</Link>
-              <Link href="/#how-it-works" className="text-gray-700 font-medium transition-colors hover:text-purple-600 text-sm">How It Works</Link>
-              <Link href="/#pricing"     className="text-gray-700 font-medium transition-colors hover:text-purple-600 text-sm">Pricing</Link>
+              <Link href="/#features"    className="text-chocolate/80 font-medium transition-colors hover:text-caramel text-sm">Features</Link>
+              <Link href="/#how-it-works" className="text-chocolate/80 font-medium transition-colors hover:text-caramel text-sm">How It Works</Link>
+              <Link href="/#pricing"     className="text-chocolate/80 font-medium transition-colors hover:text-caramel text-sm">Pricing</Link>
             </div>
 
             <Link
               href="/"
-              className="flex items-center gap-2 text-sm font-medium text-purple-600 hover:text-purple-700 border border-purple-300/60 rounded-lg px-3 py-2 hover:bg-purple-50 transition-all"
+              className="flex items-center gap-2 text-sm font-medium text-caramel hover:text-chocolate border border-sand/70 rounded-lg px-3 py-2 hover:bg-cream transition-all"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to site
@@ -262,8 +263,8 @@ export default function PrivacyPolicyPage() {
       {/* ══════ HERO — mirrors homepage section style ══════ */}
       <section className="relative overflow-hidden py-16 sm:py-24">
         {/* Decorative blobs — same as homepage */}
-        <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-purple-200/40 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-pink-200/40 blur-3xl pointer-events-none" />
+        <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-cream/40 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-cream/40 blur-3xl pointer-events-none" />
 
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center relative z-10">
           {/* Badge — same as homepage trust badges */}
@@ -271,7 +272,7 @@ export default function PrivacyPolicyPage() {
             {['GDPR Compliant', 'Google Play Ready', 'Privacy First'].map((badge) => (
               <span
                 key={badge}
-                className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-700 border border-purple-200/60"
+                className="inline-flex items-center gap-1.5 rounded-full bg-cream px-3 py-1 text-xs font-semibold text-chocolate border border-sand/70"
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 {badge}
@@ -288,28 +289,28 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <h1 className="mb-4 text-4xl sm:text-6xl font-bold tracking-tight">
-            <span className="block text-gray-900 mb-2">Privacy Policy</span>
-            <span className="bg-linear-to-r from-purple-600 via-pink-500 to-rose-500 bg-clip-text text-transparent text-3xl sm:text-4xl">
+            <span className="block text-chocolate mb-2">Privacy Policy</span>
+            <span className="bg-linear-to-r    bg-clip-text text-transparent text-3xl sm:text-4xl">
               Your data, your control
             </span>
           </h1>
 
-          <p className="mx-auto max-w-2xl text-lg text-gray-700 leading-relaxed">
+          <p className="mx-auto max-w-2xl text-lg text-chocolate/80 leading-relaxed">
             We take your privacy seriously. This policy explains exactly what data we collect,
             how we use it, and the rights you have over it.
           </p>
 
-          <div className="mt-6 flex flex-wrap justify-center gap-6 text-sm text-gray-600">
+          <div className="mt-6 flex flex-wrap justify-center gap-6 text-sm text-chocolate/80">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-purple-600" />
+              <CheckCircle2 className="h-5 w-5 text-caramel" />
               <span>Effective: {EFFECTIVE_DATE}</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-purple-600" />
+              <CheckCircle2 className="h-5 w-5 text-caramel" />
               <span>hijabtryon.com &amp; Mobile App</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-purple-600" />
+              <CheckCircle2 className="h-5 w-5 text-caramel" />
               <span>Android &amp; iOS</span>
             </div>
           </div>
@@ -322,11 +323,11 @@ export default function PrivacyPolicyPage() {
 
           {/* ── Desktop Sidebar TOC ── */}
           <aside className="hidden lg:block w-64 shrink-0 sticky top-24 self-start">
-            <Card className="border-purple-200/60 bg-white/80 backdrop-blur shadow-sm">
+            <Card className="border-sand/70 bg-white/80 backdrop-blur shadow-sm">
               <CardContent className="p-4">
-                <div className="flex items-center gap-2 mb-4 pb-3 border-b border-purple-100">
+                <div className="flex items-center gap-2 mb-4 pb-3 border-b border-sand">
                   {/* <Image src="https://ik.imagekit.io/u4odjerit/HijabAISaas/1769806122.png?updatedAt=1769860375771" alt="logo" width={24} height={24} className="h-6 w-6 object-contain" />*/}
-                  <span className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
+                  <span className="text-xs font-semibold text-chocolate/60 uppercase tracking-wide">
                     Contents
                   </span>
                 </div>
@@ -337,16 +338,16 @@ export default function PrivacyPolicyPage() {
                       onClick={() => scrollTo(item.id)}
                       className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-left transition-all text-xs ${
                         activeSection === item.id
-                          ? 'bg-linear-to-r from-purple-100 to-pink-50 text-purple-700 font-semibold border-l-2 border-purple-500'
-                          : 'text-gray-600 hover:text-purple-600 hover:bg-purple-50/60'
+                          ? 'bg-linear-to-r   text-chocolate font-semibold border-l-2 border-sand'
+                          : 'text-chocolate/80 hover:text-caramel hover:bg-cream/60'
                       }`}
                     >
-                      <span className={`shrink-0 ${activeSection === item.id ? 'text-purple-500' : 'text-gray-400'}`}>
+                      <span className={`shrink-0 ${activeSection === item.id ? 'text-caramel' : 'text-chocolate/60'}`}>
                         {item.icon}
                       </span>
                       <span className="truncate">{item.label}</span>
                       {activeSection === item.id && (
-                        <span className="ml-auto text-[10px] font-bold text-purple-400">
+                        <span className="ml-auto text-[10px] font-bold text-caramel">
                           {String(i + 1).padStart(2, '0')}
                         </span>
                       )}
@@ -361,7 +362,7 @@ export default function PrivacyPolicyPage() {
           <div className="lg:hidden w-full mb-6">
             <button
               onClick={() => setMobileTocOpen(!mobileTocOpen)}
-              className="w-full flex items-center justify-between px-4 py-3 rounded-lg bg-linear-to-r from-purple-600 to-pink-600 text-white font-semibold text-sm shadow-md"
+              className="w-full flex items-center justify-between px-4 py-3 rounded-lg bg-linear-to-r   text-white font-semibold text-sm shadow-md"
             >
               <span className="flex items-center gap-2">
                 <Shield className="h-4 w-4" />
@@ -370,7 +371,7 @@ export default function PrivacyPolicyPage() {
               {mobileTocOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             </button>
             {mobileTocOpen && (
-              <Card className="border-purple-200/60 rounded-t-none border-t-0">
+              <Card className="border-sand/70 rounded-t-none border-t-0">
                 <CardContent className="p-3">
                   <nav className="grid grid-cols-2 gap-1">
                     {TOC_ITEMS.map((item) => (
@@ -379,11 +380,11 @@ export default function PrivacyPolicyPage() {
                         onClick={() => scrollTo(item.id)}
                         className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-left text-xs transition-all ${
                           activeSection === item.id
-                            ? 'bg-purple-100 text-purple-700 font-semibold'
-                            : 'text-gray-600 hover:text-purple-600 hover:bg-purple-50'
+                            ? 'bg-cream text-chocolate font-semibold'
+                            : 'text-chocolate/80 hover:text-caramel hover:bg-cream'
                         }`}
                       >
-                        <span className="text-purple-400">{item.icon}</span>
+                        <span className="text-caramel">{item.icon}</span>
                         <span className="truncate">{item.label}</span>
                       </button>
                     ))}
@@ -400,18 +401,18 @@ export default function PrivacyPolicyPage() {
             <AnimatedSection id="who-we-are">
               <PolicyCard>
                 <SectionTitle number="01" title="Who We Are" icon={<Info className="h-5 w-5" />} />
-                <p className="text-sm text-gray-700 leading-relaxed mb-3">
+                <p className="text-sm text-chocolate/80 leading-relaxed mb-3">
                   HijabTryOn (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) operates the website{' '}
-                  <a href="https://hijabtryon.com" className="text-purple-600 hover:text-purple-700 font-medium">
+                  <a href="https://hijabtryon.com" className="text-caramel hover:text-chocolate font-medium">
                     hijabtryon.com
                   </a>{' '}
                   and the HijabTryOn mobile application (collectively, the &quot;Service&quot;). We provide
                   an AI-powered virtual hijab try-on platform that allows users to preview hijab
                   styles on their own photos or on AI-generated models.
                 </p>
-                <p className="text-sm text-gray-700 leading-relaxed">
+                <p className="text-sm text-chocolate/80 leading-relaxed">
                   For any privacy-related questions, contact us at{' '}
-                  <a href="mailto:team@hijabtryon.com" className="text-purple-600 hover:text-purple-700 font-semibold">
+                  <a href="mailto:team@hijabtryon.com" className="text-caramel hover:text-chocolate font-semibold">
                     team@hijabtryon.com
                   </a>
                 </p>
@@ -423,7 +424,7 @@ export default function PrivacyPolicyPage() {
               <PolicyCard>
                 <SectionTitle number="02" title="Information We Collect" icon={<Database className="h-5 w-5" />} />
 
-                <p className="text-sm font-semibold text-gray-900 mb-2">a) Information you provide directly</p>
+                <p className="text-sm font-semibold text-chocolate mb-2">a) Information you provide directly</p>
                 <PolicyList items={[
                   <><strong>Account information:</strong> email address, name, and password when you register via email, or your Google account name and email when you sign in with Google.</>,
                   <><strong>Photos you upload:</strong> selfies or personal photos you choose to upload to use the virtual try-on feature.</>,
@@ -431,7 +432,7 @@ export default function PrivacyPolicyPage() {
                   <><strong>Payment information:</strong> when purchasing credits, payment is processed by Polar. We do not store your card details.</>,
                 ]} />
 
-                <p className="text-sm font-semibold text-gray-900 mb-2 mt-4">b) Information collected automatically</p>
+                <p className="text-sm font-semibold text-chocolate mb-2 mt-4">b) Information collected automatically</p>
                 <PolicyList items={[
                   'Device type, operating system, and app version',
                   'IP address and approximate location (country/city level)',
@@ -439,7 +440,7 @@ export default function PrivacyPolicyPage() {
                   'Crash reports and performance data',
                 ]} />
 
-                <p className="text-sm font-semibold text-gray-900 mb-2 mt-4">c) Information from third parties</p>
+                <p className="text-sm font-semibold text-chocolate mb-2 mt-4">c) Information from third parties</p>
                 <PolicyList items={[
                   <><strong>Google Sign-In:</strong> if you authenticate via Google, we receive your name, email address, and profile picture from Google.</>,
                 ]} />
@@ -487,7 +488,7 @@ export default function PrivacyPolicyPage() {
             <AnimatedSection id="sharing">
               <PolicyCard>
                 <SectionTitle number="05" title="Data Sharing & Third Parties" icon={<Share2 className="h-5 w-5" />} />
-                <p className="text-sm text-gray-700 mb-4">
+                <p className="text-sm text-chocolate/80 mb-4">
                   We do not sell your personal data. We share data only with the following trusted
                   service providers, strictly to operate our Service:
                 </p>
@@ -500,7 +501,7 @@ export default function PrivacyPolicyPage() {
                     ['Cloud infrastructure',     'Hosting & AI processing',        'Uploaded photos (temporary)'],
                   ]}
                 />
-                <p className="text-sm text-gray-700 mt-2">
+                <p className="text-sm text-chocolate/80 mt-2">
                   All third-party providers are contractually bound to handle your data securely
                   and only for the purposes we specify.
                 </p>
@@ -525,7 +526,7 @@ export default function PrivacyPolicyPage() {
             <AnimatedSection id="your-rights">
               <PolicyCard>
                 <SectionTitle number="07" title="Your Rights" icon={<Users className="h-5 w-5" />} />
-                <p className="text-sm text-gray-700 mb-4">
+                <p className="text-sm text-chocolate/80 mb-4">
                   Depending on your location, you may have the following rights regarding your personal data:
                 </p>
                 <PolicyList items={[
@@ -550,14 +551,14 @@ export default function PrivacyPolicyPage() {
             <AnimatedSection id="children">
               <PolicyCard>
                 <SectionTitle number="08" title="Children's Privacy" icon={<Baby className="h-5 w-5" />} />
-                <p className="text-sm text-gray-700 leading-relaxed mb-3">
+                <p className="text-sm text-chocolate/80 leading-relaxed mb-3">
                   HijabTryOn is not directed to children under the age of 13. We do not knowingly
                   collect personal data from children under 13. If we become aware that a child
                   under 13 has provided us with personal data, we will delete it immediately.
                 </p>
-                <p className="text-sm text-gray-700 leading-relaxed">
+                <p className="text-sm text-chocolate/80 leading-relaxed">
                   If you believe your child has submitted data to us, please contact us at{' '}
-                  <a href="mailto:team@hijabtryon.com" className="text-purple-600 hover:text-purple-700 font-medium">
+                  <a href="mailto:team@hijabtryon.com" className="text-caramel hover:text-chocolate font-medium">
                     team@hijabtryon.com
                   </a>.
                 </p>
@@ -568,14 +569,14 @@ export default function PrivacyPolicyPage() {
             <AnimatedSection id="security">
               <PolicyCard>
                 <SectionTitle number="09" title="Security" icon={<Lock className="h-5 w-5" />} />
-                <p className="text-sm text-gray-700 mb-4">We implement industry-standard security measures to protect your data:</p>
+                <p className="text-sm text-chocolate/80 mb-4">We implement industry-standard security measures to protect your data:</p>
                 <PolicyList items={[
                   'HTTPS encryption for all data in transit',
                   'Encrypted storage for sensitive data at rest',
                   'Access controls limiting who can access user data',
                   'Regular security reviews of our infrastructure',
                 ]} />
-                <p className="text-sm text-gray-700 mt-2 leading-relaxed">
+                <p className="text-sm text-chocolate/80 mt-2 leading-relaxed">
                   No system is 100% secure. We encourage you to use a strong, unique password
                   and to contact us immediately if you suspect any unauthorised access.
                 </p>
@@ -586,7 +587,7 @@ export default function PrivacyPolicyPage() {
             <AnimatedSection id="cookies">
               <PolicyCard>
                 <SectionTitle number="10" title="Cookies & Tracking (Web)" icon={<Globe className="h-5 w-5" />} />
-                <p className="text-sm text-gray-700 mb-3">On our website hijabtryon.com, we use:</p>
+                <p className="text-sm text-chocolate/80 mb-3">On our website hijabtryon.com, we use:</p>
                 <PolicyList items={[
                   <><strong>Essential cookies:</strong> required for authentication and session management. Cannot be disabled.</>,
                   <><strong>Analytics cookies:</strong> to understand how users interact with our website (e.g., Google Analytics). You may opt out via your browser settings.</>,
@@ -599,7 +600,7 @@ export default function PrivacyPolicyPage() {
             <AnimatedSection id="international">
               <PolicyCard>
                 <SectionTitle number="11" title="International Data Transfers" icon={<Globe className="h-5 w-5" />} />
-                <p className="text-sm text-gray-700 leading-relaxed">
+                <p className="text-sm text-chocolate/80 leading-relaxed">
                   HijabTryOn serves users worldwide. Your data may be processed and stored in
                   servers located outside your country of residence. Where required, we ensure
                   appropriate safeguards are in place (such as Standard Contractual Clauses for
@@ -612,7 +613,7 @@ export default function PrivacyPolicyPage() {
             <AnimatedSection id="changes">
               <PolicyCard>
                 <SectionTitle number="12" title="Changes to This Privacy Policy" icon={<RefreshCw className="h-5 w-5" />} />
-                <p className="text-sm text-gray-700 mb-4">
+                <p className="text-sm text-chocolate/80 mb-4">
                   We may update this Privacy Policy from time to time. When we make significant
                   changes, we will notify you by:
                 </p>
@@ -628,7 +629,7 @@ export default function PrivacyPolicyPage() {
             <AnimatedSection id="google-play">
               <PolicyCard>
                 <SectionTitle number="13" title="Specific Disclosures for Google Play" icon={<Smartphone className="h-5 w-5" />} />
-                <p className="text-sm text-gray-700 mb-4">
+                <p className="text-sm text-chocolate/80 mb-4">
                   In accordance with Google Play&apos;s Data Safety requirements, here is a summary
                   of our data practices for the HijabTryOn mobile app:
                 </p>
@@ -658,10 +659,10 @@ export default function PrivacyPolicyPage() {
 
             {/* ── 14 Contact — mirrors homepage Final CTA ── */}
             <AnimatedSection id="contact">
-              <section className="relative bg-linear-to-br from-white via-purple-50/30 to-blue-50 rounded-2xl overflow-hidden border border-purple-200/60">
+              <section className="relative bg-linear-to-br from-white   rounded-2xl overflow-hidden border border-sand/70">
                 {/* Blobs */}
-                <div className="absolute -top-20 -right-20 h-60 w-60 rounded-full bg-purple-200/40 blur-3xl pointer-events-none" />
-                <div className="absolute -bottom-20 -left-20 h-60 w-60 rounded-full bg-pink-200/40 blur-3xl pointer-events-none" />
+                <div className="absolute -top-20 -right-20 h-60 w-60 rounded-full bg-cream/40 blur-3xl pointer-events-none" />
+                <div className="absolute -bottom-20 -left-20 h-60 w-60 rounded-full bg-cream/40 blur-3xl pointer-events-none" />
 
                 <div className="relative z-10 px-8 py-12 text-center">
                   <div className="mb-4 inline-flex items-center justify-center">
@@ -672,29 +673,29 @@ export default function PrivacyPolicyPage() {
                     />
                   </div>
 
-                  <h2 className="text-3xl font-bold text-gray-900 mb-3">
+                  <h2 className="text-3xl font-bold text-chocolate mb-3">
                     14. Contact Us
                   </h2>
-                  <p className="text-gray-700 mb-8 max-w-md mx-auto leading-relaxed">
+                  <p className="text-chocolate/80 mb-8 max-w-md mx-auto leading-relaxed">
                     If you have any questions, concerns, or requests regarding this Privacy Policy
                   or how we handle your data, we&apos;re here to help.
                   </p>
 
                   <a
                     href="mailto:team@hijabtryon.com"
-                    className="inline-flex items-center gap-2 bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold px-8 py-4 rounded-lg shadow-lg hover:shadow-xl transition-all text-base"
+                    className="inline-flex items-center gap-2 bg-linear-to-r     text-white font-semibold px-8 py-4 rounded-lg shadow-lg hover:shadow-xl transition-all text-base"
                   >
                     <Mail className="h-5 w-5" />
                     team@hijabtryon.com
                   </a>
 
-                  <div className="mt-6 flex flex-wrap justify-center gap-6 text-sm text-gray-600">
+                  <div className="mt-6 flex flex-wrap justify-center gap-6 text-sm text-chocolate/80">
                     <div className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-purple-500" />
+                      <CheckCircle2 className="h-4 w-4 text-caramel" />
                       <span>Response within 30 days</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-purple-500" />
+                      <CheckCircle2 className="h-4 w-4 text-caramel" />
                       <span>100% Secure & Private</span>
                     </div>
                   </div>
@@ -707,7 +708,7 @@ export default function PrivacyPolicyPage() {
       </div>
 
       {/* ══════ FOOTER — identical to homepage ══════ */}
-      <footer className="border-t border-purple-200/40 bg-white">
+      <footer className="border-t border-sand/70 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="py-12">
             <div className="grid gap-8 md:grid-cols-4">
@@ -718,35 +719,35 @@ export default function PrivacyPolicyPage() {
                   alt="Logo"
                   className="h-8 w-8 object-contain"
                 />
-                  <span className="bg-linear-to-r from-purple-600 via-pink-500 to-rose-500 bg-clip-text text-lg font-bold text-transparent">
+                  <span className="bg-linear-to-r    bg-clip-text text-lg font-bold text-transparent">
                     Hijab TryOn
                   </span>
                 </div>
-                <p className="max-w-md text-gray-700 text-sm">
+                <p className="max-w-md text-chocolate/80 text-sm">
                   Redefining hijab shopping with artificial intelligence.
                   Try on virtually, personalize your design, and shop with confidence.
                 </p>
               </div>
 
               <div>
-                <h3 className="mb-4 font-semibold text-gray-900 text-sm">Product</h3>
-                <ul className="space-y-3 text-sm text-gray-700">
-                  <li><Link href="/#features"     className="transition-colors hover:text-purple-600">Features</Link></li>
-                  <li><Link href="/#pricing"      className="transition-colors hover:text-purple-600">Pricing</Link></li>
-                  <li><Link href="/#how-it-works" className="transition-colors hover:text-purple-600">How It Works</Link></li>
+                <h3 className="mb-4 font-semibold text-chocolate text-sm">Product</h3>
+                <ul className="space-y-3 text-sm text-chocolate/80">
+                  <li><Link href="/#features"     className="transition-colors hover:text-caramel">Features</Link></li>
+                  <li><Link href="/#pricing"      className="transition-colors hover:text-caramel">Pricing</Link></li>
+                  <li><Link href="/#how-it-works" className="transition-colors hover:text-caramel">How It Works</Link></li>
                 </ul>
               </div>
 
               <div>
-                <h3 className="mb-4 font-semibold text-gray-900 text-sm">Support</h3>
-                <ul className="space-y-3 text-sm text-gray-700">
+                <h3 className="mb-4 font-semibold text-chocolate text-sm">Support</h3>
+                <ul className="space-y-3 text-sm text-chocolate/80">
                   <li>
-                    <a href="mailto:team@hijabtryon.com" className="transition-colors hover:text-purple-600">
+                    <a href="mailto:team@hijabtryon.com" className="transition-colors hover:text-caramel">
                       team@hijabtryon.com
                     </a>
                   </li>
                   <li>
-                    <Link href="/privacy" className="transition-colors hover:text-purple-600 font-medium text-purple-600">
+                    <Link href="/privacy" className="transition-colors hover:text-caramel font-medium text-caramel">
                       Privacy Policy
                     </Link>
                   </li>
@@ -754,7 +755,7 @@ export default function PrivacyPolicyPage() {
               </div>
             </div>
 
-            <div className="mt-12 border-t border-purple-200/40 pt-8 text-center text-sm text-gray-600">
+            <div className="mt-12 border-t border-sand/70 pt-8 text-center text-sm text-chocolate/80">
               <p>&copy; 2026 Hijab TryOn. All rights reserved.</p>
             </div>
           </div>

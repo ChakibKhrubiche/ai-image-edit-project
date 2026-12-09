@@ -31,8 +31,8 @@ export default function SettingsPage() {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-8 w-8 animate-spin text-purple-600" />
-          <p className="text-gray-600 text-sm">
+          <Loader2 className="h-8 w-8 animate-spin text-caramel" />
+          <p className="text-chocolate/80 text-sm">
             Loading your settings...
           </p>
         </div>
@@ -47,10 +47,10 @@ export default function SettingsPage() {
         <div className="space-y-8">
           {/* Header Section */}
           <div className="space-y-2">
-            <h1 className="bg-gradient-to-r from-purple-600 via-pink-500 to-rose-500 bg-clip-text text-3xl font-bold tracking-tight text-transparent">
+            <h1 className="text-3xl font-bold tracking-tight text-chocolate font-heading">
               Account Settings
             </h1>
-            <p className="text-gray-700 text-lg">
+            <p className="text-chocolate/80 text-lg">
               Manage your account preferences, security settings, and personal information
             </p>
           </div>
@@ -60,78 +60,78 @@ export default function SettingsPage() {
             {/* Account Settings Section */}
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-purple-100 to-pink-100 border border-purple-200/60">
-                  <User className="h-5 w-5 text-purple-600" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-sand/70 bg-cream/60">
+                  <User className="h-5 w-5 text-caramel" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-gray-900">
+                  <h2 className="text-xl font-bold text-chocolate">
                     Account Information
                   </h2>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-chocolate/80">
                     Update your personal information
                   </p>
                 </div>
               </div>
-              <div className="rounded-lg border border-purple-200/60 bg-white/70 backdrop-blur overflow-hidden">
-                <AccountSettingsCards className="w-full [&_*]:border-purple-200/60 [&_button]:bg-gradient-to-r [&_button]:from-purple-600 [&_button]:to-pink-600 [&_button]:hover:from-purple-700 [&_button]:hover:to-pink-700 [&_button]:text-white [&_button]:shadow-md [&_button]:hover:shadow-lg" />
+              <div className="rounded-lg border border-sand/70 bg-white/70 backdrop-blur overflow-hidden">
+                <AccountSettingsCards className="w-full [&_*]:border-sand/70 [&_button]:bg-gradient-to-r [&_ [&_ [&_ [&_ [&_button]:text-ivory [&_button]:shadow-md [&_button]:hover:shadow-lg bg-chocolate hover:bg-chocolate-dark" />
               </div>
             </div>
 
             {/* Security Settings Section */}
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-100 to-teal-100 border border-emerald-200/60">
-                  <Shield className="h-5 w-5 text-emerald-600" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-sand/70 bg-cream/60">
+                  <Shield className="h-5 w-5 text-caramel" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-gray-900">
+                  <h2 className="text-xl font-bold text-chocolate">
                     Security & Privacy
                   </h2>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-chocolate/80">
                     Manage your password, sessions, and privacy settings
                   </p>
                 </div>
               </div>
-              <div className="rounded-lg border border-emerald-200/60 bg-white/70 backdrop-blur overflow-hidden">
-                <SecuritySettingsCards className="w-full [&_*]:border-emerald-200/60 [&_button]:bg-gradient-to-r [&_button]:from-emerald-600 [&_button]:to-teal-600 [&_button]:hover:from-emerald-700 [&_button]:hover:to-teal-700 [&_button]:text-white [&_button]:shadow-md [&_button]:hover:shadow-lg" />
+              <div className="rounded-lg border border-sand/70 bg-white/70 backdrop-blur overflow-hidden">
+                <SecuritySettingsCards className="w-full [&_*]:border-sand/70 [&_button]:bg-gradient-to-r [&_ [&_ [&_ [&_ [&_button]:text-ivory [&_button]:shadow-md [&_button]:hover:shadow-lg bg-chocolate hover:bg-chocolate-dark" />
               </div>
             </div>
 
             {/* Privacy Notice Card */}
-            <Card className="border-purple-200/60 bg-gradient-to-br from-purple-50/50 to-pink-50/50">
+            <Card className="border-sand/70 bg-cream/60">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-gray-900">
-                  <Shield className="h-5 w-5 text-emerald-600" />
+                <CardTitle className="flex items-center gap-2 text-chocolate">
+                  <Shield className="h-5 w-5 text-caramel" />
                   Your Privacy Matters
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  <p className="text-gray-700">
+                  <p className="text-chocolate/80">
                     At Hijab TryOn, we take your privacy seriously. Here&apos;s what you should know:
                   </p>
                   <ul className="space-y-2">
                     <li className="flex items-start gap-3">
-                      <span className="text-emerald-600 font-bold mt-1">✓</span>
-                      <span className="text-gray-700">
+                      <span className="text-caramel font-bold mt-1">✓</span>
+                      <span className="text-chocolate/80">
                         <strong>Your photos are never shared</strong> - Used only for your try-on previews
                       </span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <span className="text-emerald-600 font-bold mt-1">✓</span>
-                      <span className="text-gray-700">
+                      <span className="text-caramel font-bold mt-1">✓</span>
+                      <span className="text-chocolate/80">
                         <strong>Secure processing</strong> - End-to-end encryption for all images
                       </span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <span className="text-emerald-600 font-bold mt-1">✓</span>
-                      <span className="text-gray-700">
+                      <span className="text-caramel font-bold mt-1">✓</span>
+                      <span className="text-chocolate/80">
                         <strong>You stay in control</strong> - Delete your data anytime with one click
                       </span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <span className="text-emerald-600 font-bold mt-1">✓</span>
-                      <span className="text-gray-700">
+                      <span className="text-caramel font-bold mt-1">✓</span>
+                      <span className="text-chocolate/80">
                         <strong>No marketing</strong> - Your photos are never used for training or marketing
                       </span>
                     </li>
@@ -141,45 +141,45 @@ export default function SettingsPage() {
             </Card>
 
             {/* Safety Tips Card */}
-            <Card className="border-blue-200/60 bg-gradient-to-br from-blue-50/50 to-cyan-50/50">
+            <Card className="border-sand/70 bg-cream/60">
               <CardHeader>
-                <CardTitle className="text-gray-900">
+                <CardTitle className="text-chocolate">
                   Keep Your Account Secure
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  <p className="text-gray-700">
+                  <p className="text-chocolate/80">
                     Follow these best practices to keep your Hijab TryOn account safe:
                   </p>
                   <ul className="space-y-2">
                     <li className="flex items-start gap-3">
-                      <span className="text-blue-600 font-bold mt-1">1</span>
-                      <span className="text-gray-700">
+                      <span className="text-caramel font-bold mt-1">1</span>
+                      <span className="text-chocolate/80">
                         Use a <strong>strong, unique password</strong> (mix of letters, numbers, symbols)
                       </span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <span className="text-blue-600 font-bold mt-1">2</span>
-                      <span className="text-gray-700">
+                      <span className="text-caramel font-bold mt-1">2</span>
+                      <span className="text-chocolate/80">
                         Enable <strong>two-factor authentication</strong> for extra security
                       </span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <span className="text-blue-600 font-bold mt-1">3</span>
-                      <span className="text-gray-700">
+                      <span className="text-caramel font-bold mt-1">3</span>
+                      <span className="text-chocolate/80">
                         Never share your password or verification codes with anyone
                       </span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <span className="text-blue-600 font-bold mt-1">4</span>
-                      <span className="text-gray-700">
+                      <span className="text-caramel font-bold mt-1">4</span>
+                      <span className="text-chocolate/80">
                         Log out of old sessions if you don&apos;t recognize them
                       </span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <span className="text-blue-600 font-bold mt-1">5</span>
-                      <span className="text-gray-700">
+                      <span className="text-caramel font-bold mt-1">5</span>
+                      <span className="text-chocolate/80">
                         Update your password <strong>regularly</strong> (every 3-6 months recommended)
                       </span>
                     </li>

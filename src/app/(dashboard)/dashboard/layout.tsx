@@ -1,6 +1,7 @@
 import "~/styles/globals.css";
 
 import { type Metadata } from "next";
+import { fraunces } from "~/lib/fonts";
 import { Providers } from "~/components/providers";
 import { Toaster } from "~/components/ui/sonner";
 import {
@@ -28,7 +29,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <Providers>
-      <SidebarProvider>
+      <SidebarProvider className={fraunces.variable}>
         <AppSidebar />
         <SidebarInset className="flex h-screen flex-col">
           <header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 border-border/40 sticky top-0 z-10 border-b px-6 py-3 shadow-sm backdrop-blur">
