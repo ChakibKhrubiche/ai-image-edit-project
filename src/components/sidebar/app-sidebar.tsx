@@ -11,6 +11,7 @@ import {
   SidebarMenu,
 } from "../ui/sidebar";
 import Credits from "./credits";
+import { getUserCredits } from "~/actions/users";
 import SidebarMenuItems from "./sidebar-menu-items";
 import { User, Lock, Settings } from "lucide-react";
 import Upgrade from "./upgrade";
@@ -18,6 +19,8 @@ import MobileSidebarClose from "./mobile-sidebar-close";
 import Link from "next/link";
 
 export async function AppSidebar() {
+  // The price is only shown once the free try-ons are used up
+  const credits = await getUserCredits();
   return (
     <Sidebar className="border-r border-purple-200/40 bg-gradient-to-b from-white via-purple-50/30 to-blue-50/20">
       <SidebarContent className="px-3">
@@ -48,7 +51,7 @@ export async function AppSidebar() {
       <SidebarFooter className="border-t border-purple-200/40 bg-white/50 p-3 space-y-3">
         <div className="flex w-full items-center justify-center gap-2 text-xs">
           <Credits />
-          <Upgrade />
+          {credits !== null && credits <= 0 && <Upgrade />}
         </div>
         <UserButton
           variant="outline"

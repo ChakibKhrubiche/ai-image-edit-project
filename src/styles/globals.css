@@ -124,3 +124,21 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* --- Luxury theme (ivory / chocolate / gold), used by the landing page and the try-on studio.
+   New named colours only: the shadcn tokens above are untouched so the rest of the app is unchanged. --- */
+@theme {
+  --color-ivory: oklch(0.985 0.006 83);
+  --color-cream: oklch(0.955 0.016 82);
+  --color-beige: oklch(0.91 0.022 80);
+  --color-sand: oklch(0.84 0.034 76);
+  --color-caramel: oklch(0.72 0.062 66);
+  --color-chocolate: oklch(0.34 0.045 48);
+  --color-chocolate-dark: oklch(0.26 0.038 46);
+  --color-gold: oklch(0.74 0.075 80);
+  --color-gold-muted: oklch(0.8 0.05 82);
+}
+@theme inline {
+  /* resolved where used: the font variable lives on the page wrapper, not on :root */
+  --font-heading: var(--font-fraunces), ui-serif, Georgia, serif;
+}

@@ -101,6 +101,11 @@ export const auth = betterAuth({
 
             let creditsToAdd = 0;
 
+            // $1 pack of 10 try-ons (Polar product id set in NEXT_PUBLIC_STARTER_PRODUCT_ID)
+            if (process.env.NEXT_PUBLIC_STARTER_PRODUCT_ID && productId === process.env.NEXT_PUBLIC_STARTER_PRODUCT_ID) {
+              creditsToAdd = 10;
+            }
+
             switch (productId) {
               case "b1a37096-0af7-4c9d-be68-d021df848a22":
                 creditsToAdd = 30;

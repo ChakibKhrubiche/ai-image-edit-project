@@ -24,13 +24,16 @@ export default function Upgrade() {
 
 
 
+    // The single $1 / 10-try-on pack when configured, otherwise the legacy packs
+    const starterProductId = process.env.NEXT_PUBLIC_STARTER_PRODUCT_ID;
     await authClient.checkout({
-      products: [
-        "b1a37096-0af7-4c9d-be68-d021df848a22",
-        "17a39420-9694-441a-b90a-35a76b452e51",
-        "377947ea-1265-42d1-bf11-70921c7f58d2",
-      ],
-   
+      products: starterProductId
+        ? [starterProductId]
+        : [
+            "b1a37096-0af7-4c9d-be68-d021df848a22",
+            "17a39420-9694-441a-b90a-35a76b452e51",
+            "377947ea-1265-42d1-bf11-70921c7f58d2",
+          ],
     });
   };
 

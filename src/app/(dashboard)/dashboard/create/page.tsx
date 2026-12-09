@@ -14,6 +14,9 @@ import { Card, CardContent } from "~/components/ui/card";
 
 // Anthropic Content Moderation
 import { moderateImage } from "~/lib/content-moderation";
+import { fraunces } from "~/lib/fonts";
+import { CLOTHING_COLLECTION, CLOTHING_SAMPLE_RESULTS, CLOTHING_LABELS } from "~/lib/clothing-collection";
+import { getUserCredits } from "~/actions/users";
 
 // Icons
 import {
@@ -30,6 +33,8 @@ import {
   Shield,
   CheckCircle2,
   ZoomIn,
+  Shirt,
+  Crown,
 } from "lucide-react";
 
 // External Services
@@ -83,6 +88,9 @@ const PHOTO_MODELS = [
 
 type ViewMode = "upload" | "collection" | "models";
 
+// Polar product of the 10-try-on pack ($1). Created in the Polar dashboard; the pack is only offered when set.
+const STARTER_PRODUCT_ID = process.env.NEXT_PUBLIC_STARTER_PRODUCT_ID;
+
 /**
  * Page de génération d'image avec WaveSpeed API
  */
@@ -104,6 +112,9 @@ export default function CreatePage() {
   const [isSaving, setIsSaving] = useState(false);
   const [hijabViewMode, setHijabViewMode] = useState<ViewMode>("collection");
   const [photoViewMode, setPhotoViewMode] = useState<ViewMode>("upload");
+  // What the shopper tries on: a hijab or a garment from the clothing collection
+  const [itemType, setItemType] = useState<"hijab" | "clothing">("hijab");
+  const [credits, setCredits] = useState<number | null>(null);
 
   // Projects management
   const [userProjects, setUserProjects] = useState<Project[]>([]);
@@ -121,6 +132,9 @@ export default function CreatePage() {
     const initializeData = async () => {
       try {
         await authClient.getSession();
+
+        const userCredits = await getUserCredits();
+        if (typeof userCredits === "number") setCredits(userCredits);
 
         const projectsResult = await getUserProjects();
         if (projectsResult.success && projectsResult.projects) {
@@ -236,7 +250,7 @@ export default function CreatePage() {
     const reader = new FileReader();
     reader.onloadend = () => {
       setReferenceImage(reader.result as string);
-      toast.success('Reference hijab uploaded!');
+      toast.success('Image uploaded!');
     };
     reader.onerror = () => {
       setError('Failed to read the reference image file');
@@ -250,10 +264,32 @@ export default function CreatePage() {
    */
   const handleSelectHijabFromCollection = (imageUrl: string) => {
     setReferenceImage(imageUrl);
-    setReferenceFileName(`Collection Hijab - ${HIJAB_COLLECTION.indexOf(imageUrl) + 1}`);
+    setReferenceFileName(`Collection ${itemLabel} - ${collection.indexOf(imageUrl) + 1}`);
     setError(null);
     setGeneratedImage(null);
-    toast.success('Hijab selected from collection!');
+    toast.success(`${itemLabel} selected from collection!`);
+  };
+
+  /**
+   * Switch between hijabs and clothing; drops a collection pick that belongs to the other collection
+   */
+  const switchItemType = (type: "hijab" | "clothing") => {
+    if (type === itemType) return;
+    setItemType(type);
+    if (referenceFileName.startsWith("Collection")) {
+      setReferenceImage(null);
+      setReferenceFileName('');
+    }
+    setGeneratedImage(null);
+    setHijabViewMode("collection");
+  };
+
+  /**
+   * Opens the checkout of the small credit pack (shown once the free try-ons are used)
+   */
+  const handleBuyCredits = async () => {
+    if (!STARTER_PRODUCT_ID) return;
+    await authClient.checkout({ products: [STARTER_PRODUCT_ID] });
   };
 
   /**
@@ -286,7 +322,7 @@ export default function CreatePage() {
    */
   const handleGenerate = async () => {
     if (!sourceImage || !referenceImage) {
-      setError('Please upload both your photo and hijab reference');
+      setError('Please upload both your photo and the piece to try on');
       toast.error('Please upload both images first');
       return;
     }
@@ -319,14 +355,14 @@ export default function CreatePage() {
       }
 
       if (!referenceCheck.safe) {
-        const msg = "❌ The hijab image content cannot be used.";
+        const msg = "❌ The image of the piece to try on cannot be used.";
         setError(msg);
         toast.error(msg);
         setIsGenerating(false);
         return;
       }
 
-      const creditResult = await deductCredits(1, "Virtual hijab try-on");
+      const creditResult = await deductCredits(1, "Virtual try-on");
       if (!creditResult.success) {
         toast.error(creditResult.error ?? "Insufficient credits");
         setIsGenerating(false);
@@ -349,6 +385,7 @@ export default function CreatePage() {
       const resultImage = data.imageUrl ?? data.imageBase64;
       if (!resultImage) throw new Error('No preview received from server');
 
+      if (typeof creditResult.remainingCredits === "number") setCredits(creditResult.remainingCredits);
       setProgress(100);
       setTimeout(() => {
         setGeneratedImage(resultImage);
@@ -381,7 +418,7 @@ export default function CreatePage() {
       const link = document.createElement('a');
       link.href = blobUrl;
       const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, -5);
-      link.download = `hijab-virtual-tryon-${timestamp}.png`;
+      link.download = `virtual-tryon-${timestamp}.png`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -459,12 +496,18 @@ export default function CreatePage() {
     toast.success('All cleared!');
   };
 
+  const isClothing = itemType === "clothing";
+  const collection = isClothing ? CLOTHING_COLLECTION : HIJAB_COLLECTION;
+  const sampleResults = isClothing ? CLOTHING_SAMPLE_RESULTS : HIJAB_COLLECTION_SAMPLE_RESULTS;
+  const itemLabel = isClothing ? "Garment" : "Hijab";
+  const outOfCredits = credits !== null && credits <= 0;
+
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-white via-blue-50/20 to-purple-50">
+      <div className={`${fraunces.variable} flex min-h-screen items-center justify-center bg-ivory`}>
         <div className="text-center">
-          <Loader2 className="h-12 w-12 animate-spin text-purple-600 mx-auto mb-4" />
-          <p className="text-gray-600">Loading your virtual studio...</p>
+          <Loader2 className="h-12 w-12 animate-spin text-caramel mx-auto mb-4" />
+          <p className="text-chocolate/70">Loading your virtual studio...</p>
         </div>
       </div>
     );
@@ -474,19 +517,19 @@ export default function CreatePage() {
     <>
       <RedirectToSignIn />
       <SignedIn>
-        <div className="min-h-screen bg-gradient-to-br from-white via-blue-50/20 to-purple-50">
+        <div className={`${fraunces.variable} min-h-screen bg-ivory text-chocolate`}>
 
           {/* Header */}
-          <div className="sticky top-0 z-50 border-b border-purple-200/60 bg-white/95 backdrop-blur">
+          <div className="sticky top-0 z-50 border-b border-sand/70 bg-ivory/95 backdrop-blur">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h1 className="bg-gradient-to-r from-purple-600 via-pink-500 to-rose-500 bg-clip-text text-2xl font-bold tracking-tight text-transparent">
+                  <h1 className="font-heading text-2xl tracking-tight text-chocolate">
                     Virtual Try-On Studio
                   </h1>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-gray-600">
-                  <Shield className="h-4 w-4 text-emerald-600" />
+                <div className="flex items-center gap-2 text-sm text-chocolate/70">
+                  <Shield className="h-4 w-4 text-caramel" />
                   <span>100% Private & Secure</span>
                 </div>
               </div>
@@ -507,8 +550,8 @@ export default function CreatePage() {
                   },
                   {
                     step: "02",
-                    title: "Hijab Design",
-                    description: "Upload your own hijab photo or select one from our collection",
+                    title: "Hijab or Clothing",
+                    description: "Upload your own photo or select a hijab or garment from our collection",
                   },
                   {
                     step: "03",
@@ -517,12 +560,12 @@ export default function CreatePage() {
                   },
                 ].map((item, index) => (
                   <div key={index} className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-sm font-bold text-white shadow-lg">
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-chocolate text-sm font-bold text-ivory">
                       {item.step}
                     </div>
                     <div className="pt-1">
-                      <h3 className="font-semibold text-gray-900">{item.title}</h3>
-                      <p className="text-xs text-gray-600">{item.description}</p>
+                      <h3 className="font-semibold text-chocolate">{item.title}</h3>
+                      <p className="text-xs text-chocolate/70">{item.description}</p>
                     </div>
                   </div>
                 ))}
@@ -535,13 +578,13 @@ export default function CreatePage() {
               <div className="grid md:grid-cols-2 gap-6 mb-8">
 
                 {/* Your Photo */}
-                <Card className="border-2 border-purple-200/60 bg-white/70 backdrop-blur transition-all hover:border-purple-400/80 hover:shadow-lg">
+                <Card className="border-2 border-sand/70 bg-ivory transition-all hover:border-caramel hover:shadow-lg">
                   <CardContent className="p-6">
                     <div className="mb-4 flex items-center gap-2">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-100">
-                        <Upload className="h-4 w-4 text-purple-600" />
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cream">
+                        <Upload className="h-4 w-4 text-caramel" />
                       </div>
-                      <h3 className="font-semibold text-gray-900">Your Photo</h3>
+                      <h3 className="font-semibold text-chocolate">Your Photo</h3>
                     </div>
 
                     {/* View Mode Toggle */}
@@ -552,8 +595,8 @@ export default function CreatePage() {
                         onClick={() => setPhotoViewMode("models")}
                         className={`flex-1 text-xs h-8 ${
                           photoViewMode === "models"
-                            ? "bg-purple-600 hover:bg-purple-700 text-white"
-                            : "border-purple-300/60 text-purple-600 hover:bg-purple-50"
+                            ? "bg-chocolate hover:bg-chocolate-dark text-ivory"
+                            : "border-sand text-chocolate hover:bg-cream"
                         }`}
                       >
                         AI-generated models
@@ -564,8 +607,8 @@ export default function CreatePage() {
                         onClick={() => setPhotoViewMode("upload")}
                         className={`flex-1 text-xs h-8 ${
                           photoViewMode === "upload"
-                            ? "bg-purple-600 hover:bg-purple-700 text-white"
-                            : "border-purple-300/60 text-purple-600 hover:bg-purple-50"
+                            ? "bg-chocolate hover:bg-chocolate-dark text-ivory"
+                            : "border-sand text-chocolate hover:bg-cream"
                         }`}
                       >
                         Upload
@@ -579,10 +622,10 @@ export default function CreatePage() {
                           {PHOTO_MODELS.map((imageUrl, index) => (
                             <div
                               key={index}
-                              className={`relative cursor-pointer rounded-lg overflow-hidden border-2 transition-[border-color,box-shadow] duration-150 aspect-square flex items-center justify-center bg-purple-50 ${
+                              className={`relative cursor-pointer rounded-lg overflow-hidden border-2 transition-[border-color,box-shadow] duration-150 aspect-square flex items-center justify-center bg-cream ${
                                 sourceImage === imageUrl
-                                  ? "border-purple-600 shadow-lg"
-                                  : "border-purple-200/60 hover:border-purple-400/80"
+                                  ? "border-chocolate shadow-lg"
+                                  : "border-sand/70 hover:border-caramel"
                               }`}
                               onClick={() => handleSelectPhotoModel(imageUrl)}
                             >
@@ -592,7 +635,7 @@ export default function CreatePage() {
                                 className="w-full h-full object-cover pointer-events-none"
                               />
                               {sourceImage === imageUrl && (
-                                <div className="absolute inset-0 bg-purple-600/20 flex items-center justify-center pointer-events-none">
+                                <div className="absolute inset-0 bg-chocolate/20 flex items-center justify-center pointer-events-none">
                                   <CheckCircle2 className="h-6 w-6 text-white" />
                                 </div>
                               )}
@@ -603,7 +646,7 @@ export default function CreatePage() {
                           variant="outline"
                           size="sm"
                           onClick={() => setPhotoViewMode("upload")}
-                          className="w-full text-xs h-8 border-purple-300/60 text-purple-600 hover:bg-purple-50"
+                          className="w-full text-xs h-8 border-sand text-chocolate hover:bg-cream"
                         >
                           <Upload className="h-3 w-3 mr-1" />
                           Or Upload Your Own
@@ -612,7 +655,7 @@ export default function CreatePage() {
                     ) : (
                       // Upload View
                       <div
-                        className="border-2 border-dashed border-purple-300 rounded-xl p-6 text-center hover:border-purple-500 transition-all cursor-pointer bg-purple-50/50 min-h-[280px] flex items-center justify-center"
+                        className="border-2 border-dashed border-sand rounded-xl p-6 text-center hover:border-caramel transition-all cursor-pointer bg-cream/60 min-h-[280px] flex items-center justify-center"
                         onClick={handleSourceUploadClick}
                       >
                         {sourceImage && !sourceFileName.startsWith("Model") ? (
@@ -625,7 +668,7 @@ export default function CreatePage() {
                               />
                             </div>
                             <div className="space-y-1">
-                              <p className="text-xs text-gray-700 font-medium truncate">{sourceFileName}</p>
+                              <p className="text-xs text-chocolate/80 font-medium truncate">{sourceFileName}</p>
                               <Button variant="outline" size="sm" className="w-full text-xs h-8">
                                 <Upload className="h-3 w-3 mr-1" />
                                 Change
@@ -634,11 +677,11 @@ export default function CreatePage() {
                           </div>
                         ) : (
                           <div className="space-y-2">
-                            <div className="w-12 h-12 mx-auto rounded-full bg-purple-100 flex items-center justify-center">
-                              <ImageIcon className="h-6 w-6 text-purple-600" />
+                            <div className="w-12 h-12 mx-auto rounded-full bg-cream flex items-center justify-center">
+                              <ImageIcon className="h-6 w-6 text-caramel" />
                             </div>
-                            <p className="font-semibold text-purple-700 text-sm">Upload Your Photo</p>
-                            <p className="text-xs text-gray-600">JPG, PNG • Max 10MB</p>
+                            <p className="font-semibold text-chocolate text-sm">Upload Your Photo</p>
+                            <p className="text-xs text-chocolate/70">JPG, PNG • Max 10MB</p>
                           </div>
                         )}
                         <input
@@ -650,7 +693,7 @@ export default function CreatePage() {
                         />
                       </div>
                     )}
-                    <p className="mt-2 text-xs text-purple-700 flex items-start gap-2">
+                    <p className="mt-2 text-xs text-chocolate flex items-start gap-2">
                       <Shield className="h-3 w-3 mt-0.5 flex-shrink-0" />
                       <span>Processed securely, never shared</span>
                     </p>
@@ -658,13 +701,30 @@ export default function CreatePage() {
                 </Card>
 
                 {/* Hijab Design - With Collection & Upload */}
-                <Card className="border-2 border-pink-200/60 bg-white/70 backdrop-blur transition-all hover:border-pink-400/80 hover:shadow-lg">
+                <Card className="border-2 border-sand/70 bg-ivory transition-all hover:border-caramel hover:shadow-lg">
                   <CardContent className="p-6">
                     <div className="mb-4 flex items-center gap-2">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-pink-100">
-                        <Wand2 className="h-4 w-4 text-pink-600" />
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cream">
+                        <Wand2 className="h-4 w-4 text-chocolate" />
                       </div>
-                      <h3 className="font-semibold text-gray-900">Hijab Design</h3>
+                      <h3 className="font-semibold text-chocolate">{isClothing ? "Garment" : "Hijab"} Design</h3>
+                    </div>
+
+                    {/* Hijab / Clothing switch */}
+                    <div className="flex gap-1 mb-4 rounded-full bg-cream p-1">
+                      {([["hijab", "Hijabs", Wand2], ["clothing", "Clothing", Shirt]] as const).map(([type, label, Icon]) => (
+                        <button
+                          key={type}
+                          type="button"
+                          onClick={() => switchItemType(type)}
+                          className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-1.5 text-xs font-medium transition-colors ${
+                            itemType === type ? "bg-chocolate text-ivory" : "text-chocolate/70 hover:text-chocolate"
+                          }`}
+                        >
+                          <Icon className="h-3.5 w-3.5" />
+                          {label}
+                        </button>
+                      ))}
                     </div>
 
                     {/* View Mode Toggle */}
@@ -675,8 +735,8 @@ export default function CreatePage() {
                         onClick={() => setHijabViewMode("collection")}
                         className={`flex-1 text-xs h-8 ${
                           hijabViewMode === "collection"
-                            ? "bg-pink-600 hover:bg-pink-700 text-white"
-                            : "border-pink-300/60 text-pink-600 hover:bg-pink-50"
+                            ? "bg-chocolate hover:bg-chocolate-dark text-ivory"
+                            : "border-sand text-chocolate hover:bg-cream"
                         }`}
                       >
                         Collection
@@ -687,8 +747,8 @@ export default function CreatePage() {
                         onClick={() => setHijabViewMode("upload")}
                         className={`flex-1 text-xs h-8 ${
                           hijabViewMode === "upload"
-                            ? "bg-pink-600 hover:bg-pink-700 text-white"
-                            : "border-pink-300/60 text-pink-600 hover:bg-pink-50"
+                            ? "bg-chocolate hover:bg-chocolate-dark text-ivory"
+                            : "border-sand text-chocolate hover:bg-cream"
                         }`}
                       >
                         Upload
@@ -702,24 +762,24 @@ export default function CreatePage() {
 
                           {/* Grille des hijabs */}
                           <div className="grid grid-cols-2 gap-2 flex-shrink-0">
-                            {HIJAB_COLLECTION.map((imageUrl, index) => (
+                            {collection.map((imageUrl, index) => (
                               <div
                                 key={index}
-                                className={`relative cursor-pointer rounded-lg overflow-hidden border-2 transition-[border-color,box-shadow] duration-150 w-[72px] h-[72px] flex items-center justify-center bg-pink-50 ${
+                                className={`relative cursor-pointer rounded-lg overflow-hidden border-2 transition-[border-color,box-shadow] duration-150 w-[72px] h-[72px] flex items-center justify-center bg-cream ${
                                   referenceImage === imageUrl
-                                    ? "border-pink-600 shadow-lg"
-                                    : "border-pink-200/60"
+                                    ? "border-chocolate shadow-lg"
+                                    : "border-sand/70"
                                 }`}
                                 onClick={() => handleSelectHijabFromCollection(imageUrl)}
                               >
                                 {/* ✅ pointer-events-none sur l'image et l'overlay pour éviter le flicker */}
                                 <img
                                   src={imageUrl}
-                                  alt={`Hijab ${index + 1}`}
+                                  alt={`${itemLabel} ${index + 1}`}
                                   className="w-full h-full object-cover pointer-events-none"
                                 />
                                 {referenceImage === imageUrl && (
-                                  <div className="absolute inset-0 bg-pink-600/20 flex items-center justify-center pointer-events-none">
+                                  <div className="absolute inset-0 bg-chocolate/20 flex items-center justify-center pointer-events-none">
                                     <CheckCircle2 className="h-4 w-4 text-white" />
                                   </div>
                                 )}
@@ -728,18 +788,18 @@ export default function CreatePage() {
                           </div>
 
                           {/* Preview du résultat exemple */}
-                          <div className="flex-1 rounded-lg overflow-hidden border-2 border-pink-200/60 bg-pink-50 relative min-h-[160px]">
+                          <div className="flex-1 rounded-lg overflow-hidden border-2 border-sand/70 bg-cream relative min-h-[160px]">
                             {(() => {
                               const previewIndex =
-                                referenceImage !== null && HIJAB_COLLECTION.includes(referenceImage)
-                                  ? HIJAB_COLLECTION.indexOf(referenceImage)
+                                referenceImage !== null && collection.includes(referenceImage)
+                                  ? collection.indexOf(referenceImage)
                                   : null;
 
-                              if (previewIndex !== null && HIJAB_COLLECTION_SAMPLE_RESULTS[previewIndex]) {
+                              if (previewIndex !== null && sampleResults[previewIndex]) {
                                 return (
                                   <>
                                     <img
-                                      src={HIJAB_COLLECTION_SAMPLE_RESULTS[previewIndex]}
+                                      src={sampleResults[previewIndex]}
                                       alt="Result example"
                                       className="w-full h-full object-cover transition-all duration-300 pointer-events-none"
                                     />
@@ -754,9 +814,9 @@ export default function CreatePage() {
 
                               return (
                                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-3">
-                                  <Eye className="h-6 w-6 text-pink-300 mb-2" />
-                                  <p className="text-xs text-pink-400 font-medium">
-                                    Select a hijab to preview result
+                                  <Eye className="h-6 w-6 text-caramel mb-2" />
+                                  <p className="text-xs text-chocolate/60 font-medium">
+                                    Select {isClothing ? "a garment" : "a hijab"} to preview result
                                   </p>
                                 </div>
                               );
@@ -765,9 +825,9 @@ export default function CreatePage() {
                         </div>
 
                         {/* Hijab sélectionné - label */}
-                        {referenceImage && HIJAB_COLLECTION.includes(referenceImage) && (
-                          <p className="text-xs text-pink-600 font-medium mb-3 text-center">
-                            ✓ Hijab {HIJAB_COLLECTION.indexOf(referenceImage) + 1} selected
+                        {referenceImage && collection.includes(referenceImage) && (
+                          <p className="text-xs text-chocolate font-medium mb-3 text-center">
+                            ✓ {isClothing ? CLOTHING_LABELS[collection.indexOf(referenceImage)] : `Hijab ${collection.indexOf(referenceImage) + 1}`} selected
                           </p>
                         )}
 
@@ -775,7 +835,7 @@ export default function CreatePage() {
                           variant="outline"
                           size="sm"
                           onClick={() => setHijabViewMode("upload")}
-                          className="w-full text-xs h-8 border-pink-300/60 text-pink-600 hover:bg-pink-50"
+                          className="w-full text-xs h-8 border-sand text-chocolate hover:bg-cream"
                         >
                           <Upload className="h-3 w-3 mr-1" />
                           Or Upload Your Own
@@ -784,7 +844,7 @@ export default function CreatePage() {
                     ) : (
                       // Upload View
                       <div
-                        className="border-2 border-dashed border-pink-300 rounded-xl p-6 text-center hover:border-pink-500 transition-all cursor-pointer bg-pink-50/50 min-h-[280px] flex items-center justify-center"
+                        className="border-2 border-dashed border-sand rounded-xl p-6 text-center hover:border-caramel transition-all cursor-pointer bg-cream/60 min-h-[280px] flex items-center justify-center"
                         onClick={handleReferenceUploadClick}
                       >
                         {referenceImage && !referenceFileName.startsWith("Collection") ? (
@@ -792,12 +852,12 @@ export default function CreatePage() {
                             <div className="relative w-full rounded-lg overflow-hidden shadow-md">
                               <img
                                 src={referenceImage}
-                                alt="Hijab design"
+                                alt={`${itemLabel} design`}
                                 className="w-full h-auto max-h-[180px] object-contain mx-auto pointer-events-none"
                               />
                             </div>
                             <div className="space-y-1">
-                              <p className="text-xs text-gray-700 font-medium truncate">{referenceFileName}</p>
+                              <p className="text-xs text-chocolate/80 font-medium truncate">{referenceFileName}</p>
                               <Button variant="outline" size="sm" className="w-full text-xs h-8">
                                 <Upload className="h-3 w-3 mr-1" />
                                 Change
@@ -806,11 +866,11 @@ export default function CreatePage() {
                           </div>
                         ) : (
                           <div className="space-y-2">
-                            <div className="w-12 h-12 mx-auto rounded-full bg-pink-100 flex items-center justify-center">
-                              <Wand2 className="h-6 w-6 text-pink-600" />
+                            <div className="w-12 h-12 mx-auto rounded-full bg-cream flex items-center justify-center">
+                              <Wand2 className="h-6 w-6 text-chocolate" />
                             </div>
-                            <p className="font-semibold text-pink-700 text-sm">Upload Hijab Design</p>
-                            <p className="text-xs text-gray-600">Any hijab photo or design</p>
+                            <p className="font-semibold text-chocolate text-sm">Upload {isClothing ? "Garment" : "Hijab"} Design</p>
+                            <p className="text-xs text-chocolate/70">{isClothing ? "Any garment photo or design" : "Any hijab photo or design"}</p>
                           </div>
                         )}
                         <input
@@ -823,7 +883,7 @@ export default function CreatePage() {
                       </div>
                     )}
 
-                    <p className="mt-2 text-xs text-pink-700 flex items-start gap-2">
+                    <p className="mt-2 text-xs text-chocolate flex items-start gap-2">
                       <Sparkles className="h-3 w-3 mt-0.5 flex-shrink-0" />
                       <span>Choose from collection or upload</span>
                     </p>
@@ -831,6 +891,19 @@ export default function CreatePage() {
                 </Card>
               </div>
             ) : null}
+
+            {/* Credit pack: shown only once the free try-ons are used */}
+            {outOfCredits && STARTER_PRODUCT_ID && !generatedImage && (
+              <div className="mx-auto mb-8 max-w-md rounded-3xl border border-sand/70 bg-cream/60 p-8 text-center">
+                <Crown className="mx-auto mb-3 h-6 w-6 text-caramel" />
+                <h3 className="font-heading text-2xl text-chocolate">You have used your free try-ons</h3>
+                <p className="mt-2 text-sm text-chocolate/70">Keep trying, with a small pack of 10 try-ons.</p>
+                <p className="mt-5 font-heading text-4xl text-chocolate">$1 <span className="text-base text-chocolate/60">· 10 try-ons</span></p>
+                <Button onClick={handleBuyCredits} className="mt-6 rounded-full bg-chocolate px-8 text-ivory hover:bg-chocolate-dark">
+                  Get 10 try-ons
+                </Button>
+              </div>
+            )}
 
             {/* Action Buttons - Center */}
             <div className="flex flex-col items-center gap-3 mb-8">
@@ -840,7 +913,7 @@ export default function CreatePage() {
                     onClick={handleGenerate}
                     disabled={!sourceImage || !referenceImage || isGenerating}
                     size="lg"
-                    className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 shadow-lg disabled:opacity-60"
+                    className="bg-chocolate hover:bg-chocolate-dark text-ivory rounded-full px-8 shadow-lg disabled:opacity-60"
                   >
                     {isGenerating ? (
                       <>
@@ -861,7 +934,7 @@ export default function CreatePage() {
                       disabled={isGenerating}
                       variant="outline"
                       size="sm"
-                      className="border-purple-300/60 text-purple-600 hover:bg-purple-50"
+                      className="border-sand text-chocolate hover:bg-cream"
                     >
                       <RotateCcw className="h-3 w-3 mr-2" />
                       Clear
@@ -873,20 +946,20 @@ export default function CreatePage() {
 
             {/* Loading State - Compact */}
             {isGenerating && (
-              <Card ref={progressRef} className="border-2 border-purple-200/60 bg-white/70 backdrop-blur mb-8 max-w-sm mx-auto">
+              <Card ref={progressRef} className="border-2 border-sand/70 bg-ivory mb-8 max-w-sm mx-auto">
                 <CardContent className="p-8">
                   <div className="text-center">
-                    <Loader2 className="h-10 w-10 animate-spin text-purple-600 mx-auto mb-4" />
-                    <h3 className="font-bold text-gray-900 mb-2">Creating Your Try-On</h3>
-                    <p className="text-sm text-gray-600 mb-4">Adapting hijab to your features...</p>
+                    <Loader2 className="h-10 w-10 animate-spin text-caramel mx-auto mb-4" />
+                    <h3 className="font-bold text-chocolate mb-2">Creating Your Try-On</h3>
+                    <p className="text-sm text-chocolate/70 mb-4">Adapting {isClothing ? "the garment" : "the hijab"} to you...</p>
 
                     <div className="w-full bg-gray-200 rounded-full h-2 mb-2 overflow-hidden">
                       <div
-                        className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full transition-all duration-500"
+                        className="bg-gold h-2 rounded-full transition-all duration-500"
                         style={{ width: `${Math.min(progress, 100)}%` }}
                       />
                     </div>
-                    <p className="text-xs text-purple-600 font-semibold">{Math.round(progress)}%</p>
+                    <p className="text-xs text-caramel font-semibold">{Math.round(progress)}%</p>
                   </div>
                 </CardContent>
               </Card>
@@ -895,15 +968,15 @@ export default function CreatePage() {
             {/* Result Section - Compact Horizontal Layout */}
             {generatedImage && !isGenerating && (
               <div className="space-y-6">
-                <Card className="border-2 border-emerald-200/60 bg-white/70 backdrop-blur">
+                <Card className="border-2 border-sand/70 bg-ivory">
                   <CardContent className="p-6">
                     <div className="grid md:grid-cols-3 gap-6">
                       {/* Left: Input Images */}
                       <div className="space-y-4">
                         <div>
-                          <p className="text-xs font-semibold text-gray-600 mb-2">Your Photo</p>
+                          <p className="text-xs font-semibold text-chocolate/70 mb-2">Your Photo</p>
                           {sourceImage ? (
-                            <div className="rounded-lg overflow-hidden border border-purple-200/60 bg-purple-50 cursor-pointer hover:shadow-md transition-all" onClick={() => setSelectedModal(sourceImage)}>
+                            <div className="rounded-lg overflow-hidden border border-sand/70 bg-cream cursor-pointer hover:shadow-md transition-all" onClick={() => setSelectedModal(sourceImage)}>
                               <img
                                 src={sourceImage}
                                 alt="Your photo"
@@ -918,12 +991,12 @@ export default function CreatePage() {
                         </div>
 
                         <div>
-                          <p className="text-xs font-semibold text-gray-600 mb-2">Hijab Design</p>
+                          <p className="text-xs font-semibold text-chocolate/70 mb-2">{itemLabel} Design</p>
                           {referenceImage ? (
-                            <div className="rounded-lg overflow-hidden border border-pink-200/60 bg-pink-50 cursor-pointer hover:shadow-md transition-all" onClick={() => setSelectedModal(referenceImage)}>
+                            <div className="rounded-lg overflow-hidden border border-sand/70 bg-cream cursor-pointer hover:shadow-md transition-all" onClick={() => setSelectedModal(referenceImage)}>
                               <img
                                 src={referenceImage}
-                                alt="Hijab design"
+                                alt={`${itemLabel} design`}
                                 className="w-full h-auto max-h-[200px] object-contain pointer-events-none"
                               />
                             </div>
@@ -939,22 +1012,22 @@ export default function CreatePage() {
                       <div className="md:col-span-2">
                         <div className="flex items-center justify-between mb-3">
   <div className="flex items-center gap-2">
-    <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-    <h3 className="font-bold text-gray-900">Your Virtual Try-On</h3>
+    <CheckCircle2 className="h-5 w-5 text-caramel" />
+    <h3 className="font-bold text-chocolate">Your Virtual Try-On</h3>
   </div>
 </div>
 
 {/* Regenerate hint */}
-<div className="flex items-center gap-2 mb-3 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200/60">
-  <Sparkles className="h-3.5 w-3.5 text-amber-500 flex-shrink-0" />
-  <p className="text-xs text-amber-700">
+<div className="flex items-center gap-2 mb-3 px-3 py-2 rounded-lg bg-cream border border-sand/70">
+  <Sparkles className="h-3.5 w-3.5 text-caramel flex-shrink-0" />
+  <p className="text-xs text-chocolate">
     Not quite right? AI results can vary —{" "}
     <button
       onClick={() => {
         setGeneratedImage(null);
         void handleGenerate();
       }}
-      className="font-semibold underline underline-offset-2 hover:text-amber-900 transition-colors"
+      className="font-semibold underline underline-offset-2 hover:text-chocolate-dark transition-colors"
     >
       Regenerate
     </button>{" "}
@@ -962,7 +1035,7 @@ export default function CreatePage() {
   </p>
 </div>
 
-                        <div className="relative rounded-xl overflow-hidden shadow-lg border border-emerald-200/60 bg-white group cursor-pointer" onClick={() => setSelectedModal(generatedImage)}>
+                        <div className="relative rounded-xl overflow-hidden shadow-lg border border-sand/70 bg-white group cursor-pointer" onClick={() => setSelectedModal(generatedImage)}>
                           <img
                             src={generatedImage}
                             alt="Virtual try-on result"
@@ -972,14 +1045,14 @@ export default function CreatePage() {
                             <ZoomIn className="h-8 w-8 text-white" />
                           </div>
                         </div>
-                        <p className="text-xs text-gray-500 mt-2 text-center">Click to view full size</p>
+                        <p className="text-xs text-chocolate/60 mt-2 text-center">Click to view full size</p>
 
                         {/* Action Buttons */}
                         <div className="flex gap-2 mt-4">
                           <Button
                             onClick={handleDownloadImage}
                             disabled={isDownloading}
-                            className="flex-1 bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-700 hover:to-cyan-700 text-white text-sm h-9"
+                            className="flex-1 bg-chocolate hover:bg-chocolate-dark text-ivory rounded-full text-sm h-9"
                           >
                             {isDownloading ? (
                               <Loader2 className="h-3 w-3 animate-spin" />
@@ -994,7 +1067,7 @@ export default function CreatePage() {
                             onClick={handleSaveProject}
                             disabled={isSaving}
                             variant="outline"
-                            className="flex-1 border-purple-300/60 text-purple-600 hover:bg-purple-50 text-sm h-9"
+                            className="flex-1 border-sand text-chocolate hover:bg-cream text-sm h-9"
                           >
                             {isSaving ? (
                               <Loader2 className="h-3 w-3 animate-spin" />
@@ -1015,7 +1088,7 @@ export default function CreatePage() {
                           }}
                           disabled={isGenerating}
                           variant="outline"
-                          className="w-full border-pink-300/60 text-pink-600 hover:bg-pink-50 text-sm h-9 mt-2"
+                          className="w-full border-sand text-chocolate hover:bg-cream text-sm h-9 mt-2"
                         >
                           {isGenerating ? (
                             <>
@@ -1033,7 +1106,7 @@ export default function CreatePage() {
                         <Button
                           onClick={handleReset}
                           variant="outline"
-                          className="w-full border-purple-300/60 text-purple-600 hover:bg-purple-50 text-sm h-9 mt-2"
+                          className="w-full border-sand text-chocolate hover:bg-cream text-sm h-9 mt-2"
                         >
                           <RotateCcw className="h-3 w-3 mr-2" />
                           Try Another
@@ -1063,9 +1136,9 @@ export default function CreatePage() {
 
           {/* Previous Try-Ons Section */}
           {userProjects.length > 0 && (
-            <div className="border-t border-purple-200/60 bg-white/50 backdrop-blur px-4 py-8">
+            <div className="border-t border-sand/70 bg-ivory px-4 py-8">
               <div className="mx-auto max-w-7xl">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Your Try-Ons</h2>
+                <h2 className="text-xl font-bold text-chocolate mb-4">Your Try-Ons</h2>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
                   {userProjects.slice(0, 12).map((project) => (
@@ -1074,7 +1147,7 @@ export default function CreatePage() {
                       className="group relative cursor-pointer"
                       onClick={() => loadProject(project)}
                     >
-                      <div className="relative aspect-square overflow-hidden rounded-lg border border-purple-200/60 bg-white shadow-sm transition-[border-color,box-shadow] duration-150 hover:shadow-lg hover:border-purple-400/60">
+                      <div className="relative aspect-square overflow-hidden rounded-lg border border-sand/70 bg-white shadow-sm transition-[border-color,box-shadow] duration-150 hover:shadow-lg hover:border-caramel">
                         <img
                           src={project.imageUrl}
                           alt={project.name ?? "Virtual try-on"}
@@ -1084,7 +1157,7 @@ export default function CreatePage() {
                           <Eye className="h-5 w-5 text-white" />
                         </div>
                       </div>
-                      <p className="text-xs text-gray-700 mt-2 truncate font-medium">
+                      <p className="text-xs text-chocolate/80 mt-2 truncate font-medium">
                         {project.name ?? "Untitled"}
                       </p>
                     </div>
@@ -1095,21 +1168,21 @@ export default function CreatePage() {
           )}
 
           {/* Trust Banner */}
-          <div className="border-t border-purple-200/60 bg-white/50 backdrop-blur py-6">
+          <div className="border-t border-sand/70 bg-ivory py-6">
             <div className="mx-auto max-w-7xl px-4">
-              <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-700">
+              <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-chocolate/80">
                 <div className="flex items-center gap-2">
-                  <Shield className="h-4 w-4 text-emerald-600" />
+                  <Shield className="h-4 w-4 text-caramel" />
                   <span>100% Private</span>
                 </div>
                 <div className="h-4 w-px bg-gray-300" />
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-purple-600" />
+                  <Sparkles className="h-4 w-4 text-caramel" />
                   <span>AI-Powered</span>
                 </div>
                 <div className="h-4 w-px bg-gray-300" />
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <CheckCircle2 className="h-4 w-4 text-caramel" />
                   <span>Realistic Results</span>
                 </div>
               </div>
@@ -1122,15 +1195,15 @@ export default function CreatePage() {
           <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
               {/* Close Button */}
-              <div className="sticky top-0 flex items-center justify-between p-4 border-b border-purple-200/40 bg-white/95 backdrop-blur">
-                <h2 className="text-lg font-bold text-gray-900">
+              <div className="sticky top-0 flex items-center justify-between p-4 border-b border-sand/50 bg-ivory/95 backdrop-blur">
+                <h2 className="text-lg font-bold text-chocolate">
                   Image Preview
                 </h2>
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={() => setSelectedModal(null)}
-                  className="text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                  className="text-chocolate/70 hover:text-chocolate hover:bg-gray-100"
                 >
                   <X className="h-5 w-5" />
                 </Button>
@@ -1148,12 +1221,12 @@ export default function CreatePage() {
               </div>
 
               {/* Buttons at Bottom */}
-              <div className="sticky bottom-0 flex gap-3 p-6 border-t border-purple-200/40 bg-white/95 backdrop-blur">
+              <div className="sticky bottom-0 flex gap-3 p-6 border-t border-sand/50 bg-ivory/95 backdrop-blur">
                 {selectedModal && (
                   <Button
                     onClick={handleDownloadImage}
                     disabled={isDownloading}
-                    className="flex-1 gap-2 bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-700 hover:to-cyan-700 text-white"
+                    className="flex-1 gap-2 bg-chocolate hover:bg-chocolate-dark text-ivory rounded-full"
                   >
                     {isDownloading ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -1167,7 +1240,7 @@ export default function CreatePage() {
                 )}
                 <Button
                   onClick={() => setSelectedModal(null)}
-                  className="flex-1 border-purple-300/60 text-purple-600 hover:bg-purple-50"
+                  className="flex-1 border-sand text-chocolate hover:bg-cream"
                   variant="outline"
                 >
                   Close
